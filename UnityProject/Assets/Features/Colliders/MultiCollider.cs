@@ -12,7 +12,7 @@ public class MultiCollider : MonoBehaviour {
         var rotation = transform.rotation;
         transform.rotation = Quaternion.identity;
 
-        yield return new WaitForSeconds(.01f);
+        yield return new WaitForSeconds(.001f);
 
         // calculate total bounds and step colliders size
         var isDepthZ = DepthAxis == Axis.Z;
@@ -67,7 +67,7 @@ public class MultiCollider : MonoBehaviour {
         }
 
         // reset and apply rotation and disable main collider
-        yield return new WaitForSeconds(.01f);
+        yield return new WaitForSeconds(.001f);
         transform.rotation = rotation;
 
         mainCollider.enabled = false;
