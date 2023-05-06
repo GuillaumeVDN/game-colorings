@@ -3,7 +3,12 @@ guid: 114a919d8458d4a53bf9358400bb2ca9
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PedestalMaterial
+    second: {fileID: 2100000, guid: 2008d02afe71492469e2c41ce65fcd94, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
