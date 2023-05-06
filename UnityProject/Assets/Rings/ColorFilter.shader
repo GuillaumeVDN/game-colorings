@@ -1,6 +1,9 @@
 Shader "Unlit/ColorFilter"{
     Properties{
         _MainTex ("Texture", 2D) = "white" {}
+        [ToggleUI] _Red("Red", float) = 0.0
+        [ToggleUI] _Blue("Blue", float) = 0.0
+        [ToggleUI] _Green("Green", float) = 0.0
     }
     SubShader{
         Tags { "RenderType"="Opaque" }
@@ -29,6 +32,10 @@ Shader "Unlit/ColorFilter"{
             sampler2D _MainTex;
             float4 _MainTex_ST;
 
+            float _Red;
+            float _Blue;
+            float _Green;
+
             v2f vert (appdata v){
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -40,6 +47,11 @@ Shader "Unlit/ColorFilter"{
             fixed4 frag (v2f i) : SV_Target{
                 // sample the texture
                 fixed4 col = tex2D(_MainTex, i.uv);
+
+                col.x *= _Red;
+                col.y *= _Green;
+                col.z *= _Blue;
+                
                 // apply fog
                 UNITY_APPLY_FOG(i.fogCoord, col);
                 return col;

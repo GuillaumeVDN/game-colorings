@@ -2334,6 +2334,11 @@ PrefabInstance:
       propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3046246158905151543, guid: 4e9ffdf61bc666b43b27d2e427afba6e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 5ee9716e2a2b1ee45808f89b3597a964, type: 2}
     - target: {fileID: 4027314820339312182, guid: 4e9ffdf61bc666b43b27d2e427afba6e,
         type: 3}
       propertyPath: m_Name
