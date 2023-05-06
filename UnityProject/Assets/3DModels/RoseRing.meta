@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:UnityProject/Assets/3DModels/RoseRing.meta
 guid: d586489d43b4be44dba442303ba8091f
+========
+guid: 9b7e507acef48454caaa79f002bd15d1
+>>>>>>>> da0c0e0c6a0e76514e031c3cfef0bdd22d59a3fa:UnityProject/Assets/Features.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
