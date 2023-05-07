@@ -329,7 +329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ringCamera: {fileID: 1954004675839943157}
   ringView: {fileID: 1954004674324068995}
-  cameraResolution: 480
+  cameraResolution: 850
 --- !u!4 &4342726279457481690 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7e410e9c04bf53143a81c96ff8837e5e,
