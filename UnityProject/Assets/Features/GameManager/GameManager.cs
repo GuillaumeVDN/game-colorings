@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour {
@@ -28,8 +29,11 @@ public class GameManager : MonoBehaviour {
     [SerializeField] private int magentaLayer = 10;
     
     [SerializeField] private GameObject[] levelWalls;
-    
-    
+
+    [SerializeField] private GameObject explosionPrefab;
+
+    public Camera playerCamera;
+
     private GameObject _currentRing;
     
     private int CurrentLevel = 0;
@@ -38,8 +42,10 @@ public class GameManager : MonoBehaviour {
     public event LevelChanged OnLevelChanged;
     
     public void NextLevel() {
-        if (CurrentLevel >= 4)
-            throw new System.Exception("No more levels");
+        if (CurrentLevel >= 3) {
+            StartCoroutine(WaitForCreateExplosion());
+        }
+            
         
         AddRingPart();
         OnLevelChanged?.Invoke(CurrentLevel);
@@ -49,7 +55,7 @@ public class GameManager : MonoBehaviour {
     private void AddRingPart() {
         if (_currentRing)
             Destroy(_currentRing);
-        Instantiate(CompletedLevelRings[CurrentLevel], Pedestal.position, Pedestal.rotation);
+        _currentRing = Instantiate(CompletedLevelRings[CurrentLevel], Pedestal.position, Pedestal.rotation);
         CurrentLevel++;
     }
 
@@ -76,6 +82,11 @@ public class GameManager : MonoBehaviour {
                 next.GetComponent<Renderer>().material = magentaMaterial;
             }
         }
+    }
+
+    private IEnumerator WaitForCreateExplosion() {
+        yield return new WaitForSeconds(4);
+        Instantiate(explosionPrefab, _currentRing.transform.position, _currentRing.transform.rotation);
     }
     
 }
