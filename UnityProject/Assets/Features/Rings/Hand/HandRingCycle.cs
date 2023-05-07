@@ -30,7 +30,7 @@ public class HandRingCycle : MonoBehaviour {
             var devices = new List<InputDevice>();
             InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.Controller | InputDeviceCharacteristics.Left, devices);
             if (devices.Count == 0) {
-                Debug.Log("Couldn't find left controller");
+                //Debug.Log("Couldn't find left controller");
                 return;
             }
             _switchDevice = devices[0];
@@ -44,7 +44,7 @@ public class HandRingCycle : MonoBehaviour {
                 SwitchNextObject();
             }
         } else {
-            Debug.Log("Couldn't get feature value");
+            //Debug.Log("Couldn't get feature value");
         }
     }
 

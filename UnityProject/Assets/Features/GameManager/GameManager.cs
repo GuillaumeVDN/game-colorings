@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour {
     
     private GameObject _currentRing;
     
-    private int CurrentLevel = 1;
+    private int CurrentLevel = 0;
     
     public delegate void LevelChanged(int level);
     public event LevelChanged OnLevelChanged;
@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour {
     public void NextLevel() {
         if (CurrentLevel >= 4)
             throw new System.Exception("No more levels");
-        CurrentLevel++;
+        
         AddRingPart();
         OnLevelChanged?.Invoke(CurrentLevel);
     }
@@ -28,7 +28,8 @@ public class GameManager : MonoBehaviour {
     private void AddRingPart() {
         if (_currentRing)
             Destroy(_currentRing);
-        Instantiate(CompletedLevelRings[CurrentLevel - 1], Pedestal);
+        Instantiate(CompletedLevelRings[CurrentLevel], Pedestal.position, Pedestal.rotation);
+        CurrentLevel++;
     }
 
 }
