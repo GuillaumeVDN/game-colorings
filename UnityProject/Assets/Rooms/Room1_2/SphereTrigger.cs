@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SphereTrigger : MonoBehaviour
 {
-    public GameObject cubePrefab;
+    public GameObject ringnoir;
 
     void OnTriggerEnter(Collider other)
     {
@@ -19,7 +19,7 @@ public class SphereTrigger : MonoBehaviour
         Vector3 spherePosition = transform.position;
         Quaternion sphereRotation = transform.rotation;
 
-        Instantiate(cubePrefab, spherePosition, sphereRotation);
+        ringnoir.transform.SetPositionAndRotation (spherePosition, sphereRotation);
         Destroy(gameObject);
     }
 }
