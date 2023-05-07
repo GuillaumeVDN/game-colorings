@@ -22,7 +22,7 @@ public class ColliderDisabler : MonoBehaviour {
         
         var initialObject = colliderObj.parent.parent;
         if (initialObject && !DetectionColliderParentMask.Contains(initialObject.gameObject.layer))
-            colliderObj.GetComponent<Collider>().enabled = enable;
+            collider.enabled = enable;
     }
     
 }

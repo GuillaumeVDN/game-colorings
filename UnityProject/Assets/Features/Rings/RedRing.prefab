@@ -1986,7 +1986,7 @@ PrefabInstance:
     - target: {fileID: 64985856678020788, guid: 12ba9796167f23e4497ecad489745404,
         type: 3}
       propertyPath: DetectionColliderParentMask.m_Bits
-      value: 256
+      value: 3328
       objectReference: {fileID: 0}
     - target: {fileID: 64985856678020789, guid: 12ba9796167f23e4497ecad489745404,
         type: 3}
