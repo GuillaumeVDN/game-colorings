@@ -1,20 +1,46 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Animations;
 using UnityEngine;
 
-public class NumberPuzzleManager : MonoBehaviour
-{
-    private int step=0;
+public class NumberPuzzleManager : MonoBehaviour {
+
+    [SerializeField] private GameObject winDestroy;
+    [SerializeField] private int totalSteps = 3;
+    [SerializeField] private Transform resetTransform;
+    [SerializeField] private GameObject player;
+
+    public static NumberPuzzleManager Instance { get; private set; }
+    
+    private int _currentStep = 0;
     
     // Start is called before the first frame update
-    void Start()
-    {
-        
+    void Start() {
+        Instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
+    public void Correct(int step) {
+        if (step == totalSteps) {
+            Win();
+        }
+        else if (step == _currentStep) {
+            _currentStep++;
+        }
+        else {
+            Incorrect();
+        }
+    }
+
+    public void Incorrect() {
+        _currentStep = 0;
         
+        //reset player to start of room
+        player.transform.position = resetTransform.position;
+    }
+
+    private void Win() {
+        Destroy(winDestroy);
+        Destroy(this);
     }
 }

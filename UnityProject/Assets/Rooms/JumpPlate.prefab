@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4342233172681084831}
+  - component: {fileID: 7691496568511207618}
   m_Layer: 0
   m_Name: JumpPlate
   m_TagString: Untagged
@@ -32,6 +33,19 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &7691496568511207618
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4342233172681084828}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 13.337434, y: 1.1879106, z: 10.831343}
+  m_Center: {x: -38.86585, y: 94.658295, z: -54.887928}
 --- !u!1001 &4342233171794749202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43,6 +57,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Sol
+      objectReference: {fileID: 0}
+    - target: {fileID: 210663133034783358, guid: 10fbb7320c3db234eb94b6d31d69360f,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210663133034783358, guid: 10fbb7320c3db234eb94b6d31d69360f,
         type: 3}
@@ -128,6 +147,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalScale.z
       value: 2.283739
+      objectReference: {fileID: 0}
+    - target: {fileID: 8709929544406969734, guid: 10fbb7320c3db234eb94b6d31d69360f,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 10fbb7320c3db234eb94b6d31d69360f, type: 3}
