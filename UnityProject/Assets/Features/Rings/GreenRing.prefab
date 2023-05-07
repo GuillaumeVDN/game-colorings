@@ -1983,6 +1983,11 @@ PrefabInstance:
       propertyPath: m_UnmodifiedMeshVersion
       value: 11822
       objectReference: {fileID: 0}
+    - target: {fileID: 64985856678020788, guid: 12ba9796167f23e4497ecad489745404,
+        type: 3}
+      propertyPath: DetectionColliderParentMask.m_Bits
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 64985856678020789, guid: 12ba9796167f23e4497ecad489745404,
         type: 3}
       propertyPath: m_RootOrder
@@ -2066,7 +2071,7 @@ PrefabInstance:
     - target: {fileID: 64985856678020799, guid: 12ba9796167f23e4497ecad489745404,
         type: 3}
       propertyPath: m_Layer
-      value: 23
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 12ba9796167f23e4497ecad489745404, type: 3}

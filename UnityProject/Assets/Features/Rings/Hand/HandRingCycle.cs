@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
@@ -12,6 +13,8 @@ public class HandRingCycle : MonoBehaviour {
     private int _currentRingIndex = -1;
     private GameObject _currentRing;
     private GameObject[] _unlockedRingsPrefabs = {};
+    
+    private DateTime _lastSwitchTime = DateTime.MinValue;
     
     private void Start() {
         RingManager.INST.OnRingUnlocked += _ => {
@@ -36,8 +39,10 @@ public class HandRingCycle : MonoBehaviour {
         
         // switch to next object on button press
         if (_switchDevice.TryGetFeatureValue(CommonUsages.primaryButton, out var pressed)) {
-            if (pressed)
+            if (pressed && (DateTime.Now - _lastSwitchTime).TotalSeconds > .5f) {
+                _lastSwitchTime = DateTime.Now;
                 SwitchNextObject();
+            }
         } else {
             Debug.Log("Couldn't get feature value");
         }

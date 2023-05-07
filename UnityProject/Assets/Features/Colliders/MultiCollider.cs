@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 public class MultiCollider : MonoBehaviour {
+    
     [SerializeField] private GameObject ColliderObjectPrefab;
     [SerializeField] private Axis DepthAxis = Axis.Z;
 
