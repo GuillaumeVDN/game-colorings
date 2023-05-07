@@ -6,11 +6,17 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class HandRoseRing : MonoBehaviour {
     
     [SerializeField] private Transform AttachPoint;
+    private AudioSource source;
     
     private GameObject _currentRing;
 
+    void Start()
+    {
+        source = GetComponent<AudioSource>();
+    }
     public void AttachObject(HoverEnterEventArgs args) {
         args.interactableObject.transform.gameObject.transform.position = AttachPoint.position;
         args.interactableObject.transform.gameObject.transform.SetParent(AttachPoint);
+        source.Play();
     }
 }

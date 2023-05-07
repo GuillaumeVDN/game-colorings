@@ -11,6 +11,10 @@ public class NumberPuzzleManager : MonoBehaviour {
     [SerializeField] private Transform resetTransform;
     [SerializeField] private GameObject player;
 
+    [SerializeField] private AudioSource sourceWrong;
+    
+    [SerializeField] private AudioSource sourceGood;
+
     public static NumberPuzzleManager Instance { get; private set; }
     
     private int _currentStep = 0;
@@ -18,6 +22,8 @@ public class NumberPuzzleManager : MonoBehaviour {
     // Start is called before the first frame update
     void Start() {
         Instance = this;
+        sourceWrong = GetComponent<AudioSource>();
+        sourceGood = GetComponent<AudioSource>();
     }
 
     public void Correct(int step) {
@@ -33,6 +39,7 @@ public class NumberPuzzleManager : MonoBehaviour {
     }
 
     public void Incorrect() {
+        sourceWrong.Play();
         _currentStep = 0;
         
         //reset player to start of room
@@ -40,6 +47,7 @@ public class NumberPuzzleManager : MonoBehaviour {
     }
 
     private void Win() {
+        sourceGood.Play();
         Destroy(winDestroy);
         Destroy(this);
     }
