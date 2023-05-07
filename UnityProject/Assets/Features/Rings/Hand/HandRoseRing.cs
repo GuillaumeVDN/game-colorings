@@ -7,7 +7,7 @@ public class HandRoseRing : MonoBehaviour {
     
     [SerializeField] private Transform AttachPoint;
     [SerializeField] private AudioSource source;
-    
+
     private GameObject _currentRing;
 
     void Start()
@@ -15,8 +15,11 @@ public class HandRoseRing : MonoBehaviour {
         source = GetComponent<AudioSource>();
     }
     public void AttachObject(HoverEnterEventArgs args) {
-        args.interactableObject.transform.gameObject.transform.position = AttachPoint.position;
-        args.interactableObject.transform.gameObject.transform.SetParent(AttachPoint);
-        source.Play();
+        if (!(_currentRing == args.interactableObject.transform.gameObject)) {
+            _currentRing = args.interactableObject.transform.gameObject;
+            _currentRing.transform.position = AttachPoint.position;
+            _currentRing.transform.SetParent(AttachPoint);
+            source.Play();
+        }
     }
 }

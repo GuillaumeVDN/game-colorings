@@ -85,7 +85,7 @@ public class GameManager : MonoBehaviour {
     }
 
     private IEnumerator WaitForCreateExplosion() {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(6);
         Instantiate(explosionPrefab, _currentRing.transform.position, _currentRing.transform.rotation);
     }
     
