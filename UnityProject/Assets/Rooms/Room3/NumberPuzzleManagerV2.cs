@@ -6,6 +6,8 @@ using UnityEngine;
 public class NumberPuzzleManagerV2 : MonoBehaviour {
 
     [SerializeField] private GameObject winDestroy;
+    [SerializeField] private AudioSource sourceWrong;
+    [SerializeField] private AudioSource sourceGood;
 
     private int _step = 0;
     private int[] _code = new []{1, 3, 1};
