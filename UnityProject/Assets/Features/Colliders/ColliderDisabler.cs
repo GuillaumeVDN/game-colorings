@@ -10,11 +10,19 @@ public class ColliderDisabler : MonoBehaviour {
     private void OnTriggerExit(Collider other) => TriggerCheck(other, true);
     private void TriggerCheck(Collider other, bool enable) {
         if (other.name != DetectionColliderName) return;
-        var collider = other.transform.parent;
-        var container = collider.parent;
-        var initialObject = container.parent;
-        if (!DetectionColliderParentMask.Contains(initialObject.gameObject.layer))
-            collider.GetComponent<Collider>().enabled = enable;
+        
+        var colliderObj = other.transform.parent;
+        if (!colliderObj) return;
+        
+        var container = colliderObj.parent;
+        if (!container) return;
+        
+        var collider = colliderObj.GetComponent<Collider>();
+        if (!collider || collider.enabled == enable) return;
+        
+        var initialObject = colliderObj.parent.parent;
+        if (initialObject && !DetectionColliderParentMask.Contains(initialObject.gameObject.layer))
+            colliderObj.GetComponent<Collider>().enabled = enable;
     }
     
 }
