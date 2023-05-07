@@ -312,6 +312,12 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114946870}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!20 &133762721 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7717890747822935835, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
+    type: 3}
+  m_PrefabInstance: {fileID: 1586305213741475691}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &157906991
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,6 +857,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1411130221}
+    - target: {fileID: 4262709537828603184, guid: e87f069e64fbd4340a891a7fd4b0267d,
+        type: 3}
+      propertyPath: m_VersionIndex
+      value: 11837
+      objectReference: {fileID: 0}
     - target: {fileID: 4262709537828603187, guid: e87f069e64fbd4340a891a7fd4b0267d,
         type: 3}
       propertyPath: m_Mesh
@@ -1094,7 +1105,7 @@ PrefabInstance:
     - target: {fileID: 2059479404256781205, guid: 856cdf3e683cd0f4f9b66b5493708b2b,
         type: 3}
       propertyPath: m_RootOrder
-      value: 11
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2059479404256781205, guid: 856cdf3e683cd0f4f9b66b5493708b2b,
         type: 3}
@@ -1634,6 +1645,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1970616831}
+    - target: {fileID: 64985855237722047, guid: bb86e707f44302946b807ef28c2d4c7a,
+        type: 3}
+      propertyPath: m_VersionIndex
+      value: 11834
+      objectReference: {fileID: 0}
     - target: {fileID: 1720213669197199663, guid: bb86e707f44302946b807ef28c2d4c7a,
         type: 3}
       propertyPath: m_Name
@@ -2647,7 +2663,7 @@ Transform:
   m_Children:
   - {fileID: 168574415}
   m_Father: {fileID: 0}
-  m_RootOrder: 10
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1232109223 stripped
 MonoBehaviour:
@@ -3354,7 +3370,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh-4411636
+  m_Name: pb_Mesh-1528
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -5217,7 +5233,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh-4411846
+  m_Name: pb_Mesh-1738
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -5944,7 +5960,7 @@ PrefabInstance:
     - target: {fileID: 3414580102483222552, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.57
+      value: 7.09
       objectReference: {fileID: 0}
     - target: {fileID: 3414580102483222552, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
         type: 3}
@@ -5954,7 +5970,7 @@ PrefabInstance:
     - target: {fileID: 3414580102483222552, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.54
+      value: -7.13
       objectReference: {fileID: 0}
     - target: {fileID: 3414580102483222552, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
         type: 3}
@@ -5989,6 +6005,16 @@ PrefabInstance:
     - target: {fileID: 3414580102483222552, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048039875295057693, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
+        type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048039875295057693, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
+        type: 3}
+      propertyPath: m_RenderPostProcessing
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8321774606629308806, guid: 6bc32cb9ef3261c448a08e6570ceb45a,
@@ -6050,9 +6076,20 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9326f165720387e4abe95c5674afa52f, type: 2}
     - target: {fileID: 3523127722019706454, guid: 3c7c3a269f395114a92c25f60001a7e9,
         type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 133762721}
+    - target: {fileID: 3523127722019706454, guid: 3c7c3a269f395114a92c25f60001a7e9,
+        type: 3}
       propertyPath: defaultMaterial
       value: 
       objectReference: {fileID: 2100000, guid: 484cff06ebc737c4d91da37e869ede17, type: 2}
+    - target: {fileID: 3523127722019706454, guid: 3c7c3a269f395114a92c25f60001a7e9,
+        type: 3}
+      propertyPath: explosionPrefab
+      value: 
+      objectReference: {fileID: 7577056265613829268, guid: 06a8a3354efef2f46bed746911887793,
+        type: 3}
     - target: {fileID: 3523127722019706454, guid: 3c7c3a269f395114a92c25f60001a7e9,
         type: 3}
       propertyPath: magentaMaterial
