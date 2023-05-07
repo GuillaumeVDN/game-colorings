@@ -39,7 +39,6 @@ public class NumberPuzzleManager : MonoBehaviour {
     }
 
     public void Incorrect() {
-        sourceWrong.Play();
         _currentStep = 0;
         
         //reset player to start of room
@@ -47,7 +46,6 @@ public class NumberPuzzleManager : MonoBehaviour {
     }
 
     private void Win() {
-        sourceGood.Play();
         Destroy(winDestroy);
         Destroy(this);
     }
