@@ -30,11 +30,14 @@ public class NumberPuzzleManagerV2 : MonoBehaviour {
     private void CheckIfCorrect(int i) {
         if (_code[_step] == i) {
             _step++;
+        }else {
+            sourceWrong.Play();
         }
     }
 
     private void CheckIfDone() {
         if (_step == 3) {
+            sourceGood.Play();
             Destroy(winDestroy);
             Destroy(this);
         }
