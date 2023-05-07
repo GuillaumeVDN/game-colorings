@@ -7,8 +7,28 @@ public class GameManager : MonoBehaviour {
         INST = this;
     }
 
+    //1st blue
+    //2nd blue
+    //3rd red
+    //4th mixed => magenta ?
+    
     [SerializeField] private Transform Pedestal;
     [SerializeField] private GameObject[] CompletedLevelRings;
+
+    [Header("Materials")]
+    [SerializeField] private Material defaultMaterial;
+    [SerializeField] private Material redMaterial;
+    [SerializeField] private Material blueMaterial;
+    [SerializeField] private Material magentaMaterial;
+
+    [Header("Layers")]
+    [SerializeField] private int defaultLayer = 0;
+    [SerializeField] private int redLayer = 8;
+    [SerializeField] private int blueLayer = 7;
+    [SerializeField] private int magentaLayer = 10;
+    
+    [SerializeField] private GameObject[] levelWalls;
+    
     
     private GameObject _currentRing;
     
@@ -23,6 +43,7 @@ public class GameManager : MonoBehaviour {
         
         AddRingPart();
         OnLevelChanged?.Invoke(CurrentLevel);
+        ChangeWall();
     }
 
     private void AddRingPart() {
@@ -32,4 +53,29 @@ public class GameManager : MonoBehaviour {
         CurrentLevel++;
     }
 
+    private void ChangeWall() {
+        //change previous wall back
+        GameObject prev = levelWalls[CurrentLevel - 1];
+        prev.layer = defaultLayer;
+        prev.GetComponent<Renderer>().material = defaultMaterial;
+
+        if (CurrentLevel < 4) {
+            //change next wall
+            GameObject next = levelWalls[CurrentLevel];
+            if (CurrentLevel == 1) {
+                next.layer = blueLayer;
+                next.GetComponent<Renderer>().material = blueMaterial;
+            }
+            if (CurrentLevel == 2) {
+                next.layer = redLayer;
+                next.GetComponent<Renderer>().material = redMaterial;
+            }
+
+            if (CurrentLevel == 3) {
+                next.layer = magentaLayer;
+                next.GetComponent<Renderer>().material = magentaMaterial;
+            }
+        }
+    }
+    
 }
